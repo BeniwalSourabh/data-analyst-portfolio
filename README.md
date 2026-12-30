@@ -1,49 +1,39 @@
-# Data Analyst Portfolio
+# Data Analyst Portfolio — Sourabh Beniwal
 
-Three reproducible, AI-assisted analytics case studies using explicitly synthetic data. Intended as learning and portfolio practice, not actual client results.
+Beginner data analytics projects for practicing SQL, Python and Excel. These are AI-assisted learning projects using public datasets, not professional client work.
 
-**[Download the complete source projects and datasets](Data-Analyst-Portfolio.zip)**. Extract the ZIP to access separate project directories, Python scripts, SQL Server and SQLite queries, CSV source/clean/summary datasets, an Excel workbook, Power BI report instructions and tests.
+## Projects
 
-## 1. E-commerce sales and revenue analysis
+### 1. Northwind Sales Analysis — SQL
+**Dataset:** Microsoft's fictional Northwind sample database.
+- 8 SQL queries covering orders, sales, categories, products, shipping countries and customers.
+- Used JOIN, GROUP BY, ORDER BY, HAVING, SUM and COUNT.
+- Found 830 orders and 89 active customers; Beverages leads sales among categories.
 
-SQL, Python, Excel-compatible datasets and a Power BI report-build guide.
+[SQL queries](northwind_analysis.sql) · [Practice database](northwind.sqlite)
 
-- Processed 5,015 synthetic rows into 4,998 valid unique orders; 4,618 were completed.
-- INR 11,011,259.50 net revenue; INR 4,289,259.50 gross profit (38.95% margin).
-- Grouped sales by month, product category and region, ranked products and calculated return rate.
+### 2. Online Retail Customer Analysis — Python
+**Dataset:** UCI Online Retail (real UK retailer invoice lines).
+- Checked missing values and filtered purchases and cancellations.
+- Summarized sales by month, market and product, and counted repeat purchasers.
+- Explored 541,909 invoice lines; 65.58% of identified purchasing customers had multiple purchase invoices in the dataset.
 
-![Sales chart](sales_overview.png)
+[Executed Jupyter notebook](online_retail_analysis.ipynb)
 
-## 2. Customer churn analysis
+### 3. Bike Sharing Rental Analysis — Excel
+**Dataset:** UCI Bike Sharing (daily Capital Bikeshare data, 2011–2012).
+- Used formulas to compare monthly rentals, year-over-year changes and weather groups.
+- Calculated a 64.9% increase in total rentals from 2011 to 2012.
 
-Python, Pandas, NumPy, Matplotlib and Seaborn.
+[Excel workbook](bike_sharing_analysis.xlsx) · [Report preview](bike_sharing_preview.png)
 
-- Cleaned 2,012 synthetic customer records into 1,999 unique valid customers.
-- Overall churn 20.01%; monthly contract customers had 27.08% churn.
-- Compared churn by contract, tenure and support tickets. Associations are not causal evidence.
+![Excel rental summary](bike_sharing_preview.png)
 
-![Churn chart](churn_overview.png)
+## Run the projects
 
-## 3. HR employee attrition analysis
+Download and extract [Data-Analyst-Portfolio-v2.zip](Data-Analyst-Portfolio-v2.zip) for the full project folders, instructions, executed results, practice data and references. The retail workbook is downloaded separately using the provided script (about 24 MB).
 
-Excel, SQL and Python.
-
-- Analysed a synthetic cohort of 600 employees, with 67 simulated departures (11.17%).
-- Compared departure rates by department and overtime group.
-- Inspect the editable [Excel report](employee_attrition.xlsx).
-
-![HR chart](attrition_overview.png)
-
-## Run locally
-
-Extract the ZIP, open the folder data-analyst-portfolio in VS Code and use Python 3.11+.
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python run_all.py
-python -m unittest discover -s tests -v
-```
-
-The three reconciliation tests passed for the supplied seeded dataset. SQL Server and native Power BI Desktop exercises need local software; the SQL Server scripts are supplied, but no native .pbix file is included. All source datasets and outputs are reproducible using the generator. Review and run the projects independently before discussing them in interviews.
+- SQL queries were tested using SQLite. The official SQL Server sample can also be installed for SSMS practice.
+- Excel report uses formulas and a chart, not Power BI or DAX.
+- Data sources, licenses and public portfolio inspirations are listed in [SOURCES.md](SOURCES.md).
+- [Original v1 archive](Data-Analyst-Portfolio.zip) is retained for reference; the projects above supersede it.
